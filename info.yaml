@@ -1,56 +1,54 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "EMU416S (Extended Microcontroller Unit)"
+  author:       "Suthiwat Suksawat"
+  discord:      ""
+  description:  "Real-Time Robotics Coprocessor ASIC with 4-CH Servo PWM, 16-CH Sensor Matrix, 2-CH Encoder, and SPI"
+  language:     "Verilog"
+  clock_hz:     50000000
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  tiles: "1x1"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_emu416s"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "SPI_CS (Active Low)"
+  ui[1]: "SPI_SCK"
+  ui[2]: "SPI_MOSI"
+  ui[3]: "ENC0_A (Quadrature Encoder 0 A)"
+  ui[4]: "ENC0_B (Quadrature Encoder 0 B)"
+  ui[5]: "ENC1_A (Quadrature Encoder 1 A)"
+  ui[6]: "ENC1_B (Quadrature Encoder 1 B)"
+  ui[7]: "AUX_IN"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "PWM0 (Servo Channel 0)"
+  uo[1]: "PWM1 (Servo Channel 1)"
+  uo[2]: "PWM2 (Servo Channel 2)"
+  uo[3]: "PWM3 (Servo Channel 3)"
+  uo[4]: "SPI_MISO"
+  uo[5]: "SCAN_PULSE (Row Scan Sync)"
+  uo[6]: "FAILSAFE_STATUS (Watchdog Active)"
+  uo[7]: "LFSR_TRNG (Random Bit Stream)"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "MATRIX_ROW0 (Sensor Row 0 Out)"
+  uio[1]: "MATRIX_ROW1 (Sensor Row 1 Out)"
+  uio[2]: "MATRIX_ROW2 (Sensor Row 2 Out)"
+  uio[3]: "MATRIX_ROW3 (Sensor Row 3 Out)"
+  uio[4]: "MATRIX_COL0 (Sensor Col 0 In)"
+  uio[5]: "MATRIX_COL1 (Sensor Col 1 In)"
+  uio[6]: "MATRIX_COL2 (Sensor Col 2 In)"
+  uio[7]: "MATRIX_COL3 (Sensor Col 3 In)"
 
 # Do not change!
 yaml_version: 6
